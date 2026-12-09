@@ -10,7 +10,7 @@ namespace LogicStock.BLL.ModelVM.MovmentDTOs
         public Product Product { get; set; }
         public Warehouse Warehouse { get; set; }
         public decimal Quantity { get; set; }
-        public string ReferenceNo { get; set; } = null!;
+        public string ?ReferenceNo { get; set; } 
       
     }
 }

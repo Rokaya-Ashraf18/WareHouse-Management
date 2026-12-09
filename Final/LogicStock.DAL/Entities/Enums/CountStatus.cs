@@ -7,8 +7,8 @@ namespace LogicStock.DAL.Entities.Enums
     public enum CountStatus
     {
         InProgress,
-        Completed,
         Approved,
+        Completed,
         Cancelled
     }
 }

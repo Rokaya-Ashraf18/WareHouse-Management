@@ -1,8 +1,4 @@
 ﻿using LogicStock.BLL.DTOs.BoundVM;
-using LogicStock.DAL.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace LogicStock.BLL.Services.Abstraction
 {

@@ -1,13 +1,10 @@
-﻿using LogicStock.BLL.DTOs.BoundVM;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using LogicStock.BLL.ModelVM.MovmentDTOs;
 
 namespace LogicStock.BLL.Services.Abstraction
 {
     public  interface IOutBoundService
     {
-        Task<List<string>> ValidateAsync(InBoundDTO dto);
-        Task<bool> IssueStockAsync(InBoundDTO inbound);
+        Task<List<string>> ValidateAsync(OutBoundDTO dto);
+        Task<bool> IssueStockAsync(OutBoundDTO outbound);
     }
 }

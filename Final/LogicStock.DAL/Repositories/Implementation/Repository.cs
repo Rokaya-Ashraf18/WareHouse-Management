@@ -3,6 +3,7 @@ using LogicStock.DAL.Repositories.Abstraction;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Text;
 
 namespace LogicStock.DAL.Repositories.Implementation
@@ -32,16 +33,42 @@ namespace LogicStock.DAL.Repositories.Implementation
                 _context.Set<T>().Remove(del);
             }
         }
+        public async Task<T?> GetByIdAsync(
+              int id,
+                params Expression<Func<T, object>>[] includes)
+          {
+            IQueryable<T> query = _context.Set<T>();
 
-        virtual public async Task<IEnumerable<T>> GetAllAsync()
+            foreach (var include in includes)
+            {
+                query = query.Include(include);
+            }
+
+            return await query.FirstOrDefaultAsync(e =>
+                EF.Property<int>(e, "Id") == id);
+        }
+        public async Task<IEnumerable<T>> GetAllAsync(
+          params Expression<Func<T, object>>[] includes)
         {
-            return await _context.Set<T>().ToListAsync();
+            IQueryable<T> query = _context.Set<T>();
+
+            foreach (var include in includes)
+            {
+                query = query.Include(include);
+            }
+
+            return await query.ToListAsync();
         }
 
-        virtual public async Task<T?> GetByIdAsync(int id)
-        {
-            return await _context.Set<T>().FindAsync(id);
-        }
+        //virtual public async Task<IEnumerable<T>> GetAllAsync(params Expression<Func<T, object>>[] includes)
+        //{
+        //    return await _context.Set<T>().ToListAsync();
+        //}
+
+        //virtual public async Task<T?> GetByIdAsync(int id, params Expression<Func<T, object>>[] includes)
+        //{
+        //    return await _context.Set<T>().FindAsync(id);
+        //}
 
         public async Task SaveAsync()
         {

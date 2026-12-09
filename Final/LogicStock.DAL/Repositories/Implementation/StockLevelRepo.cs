@@ -19,7 +19,7 @@ namespace LogicStock.DAL.Repositories.Implementation
         public async Task<StockLevel?> GetStockLevelByWharehouseAndProduct(int wharehouseId, int productId)
         {
 
-             var result = await db.StockLevels.SingleOrDefaultAsync(x => (x.ProductId == productId && x.WarehouseId == wharehouseId));
+             var result = await db.StockLevels.SingleAsync(x => (x.ProductId == productId && x.WarehouseId == wharehouseId));
             return result;
         }
     }
