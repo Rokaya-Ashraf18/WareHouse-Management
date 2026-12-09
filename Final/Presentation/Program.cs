@@ -1,8 +1,12 @@
-
+using LogicStock.BLL.Mapping.Mapper;
+using LogicStock.BLL.Services;
+using LogicStock.BLL.Services.Abstraction;
 using LogicStock.BLL.Services.Implementation;
+using LogicStock.BLL.Services.Interfaces;
 using LogicStock.DAL.Context;
 using LogicStock.DAL.Repositories.Abstraction;
 using LogicStock.DAL.Repositories.Implementation;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 namespace Presentation
 {
@@ -12,17 +16,26 @@ namespace Presentation
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            builder.Services.AddDbContext<LogicStock.DAL.Context.AppDbContext>(options =>
-                options.UseSqlServer(
-                    builder.Configuration.GetConnectionString("DefaultConnection")
-                       )
-              );
+
+            builder.Services.AddDbContext<AppDbContext>(options =>
+          options.UseSqlServer(
+          builder.Configuration.GetConnectionString("DefaultConnection")
+           ));
+            builder.Services.AddAutoMapper(cfg => { }, typeof(MappingProfile));
+
+            //Identity config
+            builder.Services.AddIdentity<IdentityUser, IdentityRole>()
+                .AddEntityFrameworkStores<AppDbContext>()
+                .AddDefaultTokenProviders();
 
             builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
             builder.Services.AddScoped<IStockLevelRepo, StockLevelRepo>();
-            builder.Services.AddScoped<InBoundService,>
-
-
+            builder.Services.AddScoped<IInBoundSrvice, InBoundService>();
+            builder.Services.AddScoped<IOutBoundService, OutBoundService>();
+            builder.Services.AddScoped<ITransferService, TransferService>();
+            builder.Services.AddScoped<IProductService, ProductService>();
+            builder.Services.AddScoped<IWarehouseService, WarehouseService>();
+            builder.Services.AddScoped<ISupplierService, SupplierService>();
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
