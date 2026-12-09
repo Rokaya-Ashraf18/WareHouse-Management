@@ -1,38 +1,12 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-public class DashboardController : Controller
+namespace LogicStock.PL.Controllers
 {
-    private readonly IDashboardService dashboardService;
-
-    public DashboardController(IDashboardService dashboardService)
+    public class DashboardController : Controller
     {
-        this.dashboardService = dashboardService;
-    }
-
-    public async Task<IActionResult> Index(int? warehouseId)
-    {
-        if (warehouseId.HasValue && warehouseId.Value <= 0)
+        public IActionResult Index()
         {
-            ModelState.AddModelError(
-                "warehouseId",
-                "Invalid warehouse ID."
-            );
-
-            return BadRequest(ModelState);
-        }
-
-        var response = await dashboardService.GetDashboardData(warehouseId);
-
-        if (!response.IsSuccess)
-        {
-            TempData["Error"] = string.Join(
-                ", ",
-                response.Message ?? new List<string>()
-            );
-
             return View();
         }
-
-        return View(response.Data);
     }
 }

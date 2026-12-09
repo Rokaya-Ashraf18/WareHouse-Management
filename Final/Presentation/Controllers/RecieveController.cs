@@ -1,56 +1,12 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using LogicStock.BLL.DTOs.BoundVM;
-using LogicStock.BLL.Services.Abstraction;
 
-public class ReceivingController : Controller
+namespace LogicStock.PL.Controllers
 {
-    private readonly IInBoundSrvice inBoundService;
-
-    public ReceivingController(IInBoundSrvice inBoundService)
+    public class RecieveController : Controller
     {
-        this.inBoundService = inBoundService;
-    }
-
-    // GET: Receiving/Create
-    [HttpGet]
-    public IActionResult Create()
-    {
-        return View();
-    }
-
-    // POST: Receiving/Create
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(InBoundDTO dto)
-    {
-        // DTO Constraints Validation
-        if (!ModelState.IsValid)
-            return View(dto);
-
-        // Service Validation
-        var errors = await inBoundService.ValidateAsync(dto);
-
-        if (errors.Any())
+        public IActionResult Index()
         {
-            foreach (var error in errors)
-            {
-                ModelState.AddModelError("", error);
-            }
-
-            return View(dto);
+            return View();
         }
-
-        // Receive Stock
-        var result = await inBoundService.ReceiveStockAsync(dto);
-
-        if (!result)
-        {
-            TempData["Error"] = "Failed to receive stock.";
-            return View("Error");
-        }
-
-        TempData["Success"] = "Stock received successfully.";
-
-        return View("Confirmation", dto);
     }
 }
