@@ -28,6 +28,7 @@ namespace Presentation
                 .AddEntityFrameworkStores<AppDbContext>()
                 .AddDefaultTokenProviders();
 
+            // Add services to the container.
             builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
             builder.Services.AddScoped<IStockLevelRepo, StockLevelRepo>();
             builder.Services.AddScoped<IInBoundSrvice, InBoundService>();
@@ -36,7 +37,7 @@ namespace Presentation
             builder.Services.AddScoped<IProductService, ProductService>();
             builder.Services.AddScoped<IWarehouseService, WarehouseService>();
             builder.Services.AddScoped<ISupplierService, SupplierService>();
-            // Add services to the container.
+            builder.Services.AddScoped<IReportsService, ReportsService>();
             builder.Services.AddControllersWithViews();
 
 
