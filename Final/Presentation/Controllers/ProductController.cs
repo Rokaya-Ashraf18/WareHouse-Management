@@ -1,16 +1,23 @@
-﻿using LogicStock.BLL.ModelDTOs.ProductDTOs.LogicStock.BLL.ModelDTOs.ProductDTOs;
+﻿using LogicStock.BLL;
+using LogicStock.BLL.Constants;
+using LogicStock.BLL.ModelDTOs.ProductDTOs.LogicStock.BLL.ModelDTOs.ProductDTOs;
 using LogicStock.BLL.Services.Abstraction;
+using LogicStock.BLL.Services.Implementation;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+
+[Authorize(Roles = Roles.Admin)]
 public class ProductController : Controller
 {
     private readonly IProductService productService;
+    private QRCodeService _qrCodeService;
 
-    public ProductController(IProductService productService)
+    public ProductController(IProductService productService, QRCodeService qrCodeService)
     {
         this.productService = productService;
+        _qrCodeService = qrCodeService;
     }
 
-    
     public async Task<IActionResult> Index()
     {
         var products = await productService.GetAllProducts();
@@ -120,5 +127,19 @@ public class ProductController : Controller
         TempData["Success"] = "Product deleted successfully.";
 
         return RedirectToAction(nameof(Index));
+    }
+
+    [HttpGet]
+    public IActionResult GenerateQR(int id)
+    {
+        var url = Url.Action(
+            "Details",
+            "Product",
+            new { id },
+            Request.Scheme);
+
+        var qrCode = _qrCodeService.GenerateQRCode(url!);
+
+        return File(qrCode, "image/png");
     }
 }

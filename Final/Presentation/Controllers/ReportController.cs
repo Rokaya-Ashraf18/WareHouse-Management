@@ -1,8 +1,14 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using LogicStock.BLL.Services.Abstraction;
+﻿using LogicStock.BLL;
+using LogicStock.BLL.Constants;
 using LogicStock.BLL.ModelDTOs.ReportDTOs;
+using LogicStock.BLL.Services.Abstraction;
 using LogicStock.DAL.Entities.Enums;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
+[Authorize(Roles = Roles.Admin + "," +
+                   Roles.WarehouseManager + "," +
+                   Roles.Viewer)]
 public class ReportsController : Controller
 {
     private readonly IReportsService reportsService;

@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LogicStock.DAL.Context
 {
-    public class AppDbContext : IdentityDbContext<IdentityUser>
+    public class AppDbContext : IdentityDbContext<AppUser>
     {
         public AppDbContext(DbContextOptions<AppDbContext> options)
             : base(options)

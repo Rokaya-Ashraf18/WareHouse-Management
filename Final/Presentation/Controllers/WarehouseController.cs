@@ -1,7 +1,11 @@
-﻿using LogicStock.BLL.ModelDTOs.WarehouseDTOs;
+﻿using LogicStock.BLL;
+using LogicStock.BLL.Constants;
+using LogicStock.BLL.ModelDTOs.WarehouseDTOs;
 using LogicStock.BLL.Services.Abstraction;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
+[Authorize(Roles = Roles.Admin + "," + Roles.WarehouseManager)]
 public class WarehouseController : Controller
 {
     private readonly IWarehouseService warehouseService;
@@ -53,6 +57,7 @@ public class WarehouseController : Controller
     // POST: Warehouse/Create
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = Roles.Admin)]
     public async Task<IActionResult> Create(CreateWarehouseDTO dto)
     {
         if (!ModelState.IsValid)
@@ -93,6 +98,7 @@ public class WarehouseController : Controller
     // POST: Warehouse/Edit/5
     [HttpPost]
     [ValidateAntiForgeryToken]
+
     public async Task<IActionResult> Edit(int id, UpdateWarehouseDTO dto)
     {
         if (!ModelState.IsValid)

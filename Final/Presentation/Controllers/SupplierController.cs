@@ -1,6 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using LogicStock.BLL;
+using LogicStock.BLL.Constants;
 using LogicStock.BLL.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
+[Authorize(Roles = Roles.Admin)]
 public class SupplierController : Controller
 {
     private readonly ISupplierService supplierService;

@@ -1,5 +1,8 @@
-﻿using LogicStock.BLL.ModelDTOs.MovmentDTOs;
+﻿using LogicStock.BLL;
+using LogicStock.BLL.Constants;
+using LogicStock.BLL.ModelDTOs.MovmentDTOs;
 using LogicStock.BLL.Services.Abstraction;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 public class TransferController : Controller
@@ -21,6 +24,7 @@ public class TransferController : Controller
     // POST: Transfer/Create
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = Roles.Admin + "," + Roles.Storekeeper)]
     public async Task<IActionResult> Create(TransferDTO dto)
     {
         if (!ModelState.IsValid)
@@ -54,6 +58,7 @@ public class TransferController : Controller
     // POST: Transfer/Approve/5
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = Roles.Admin + "," + Roles.WarehouseManager)]
     public async Task<IActionResult> Approve(int id)
     {
         var result = await transferService.ApproveTransferAsync(id);
@@ -72,6 +77,7 @@ public class TransferController : Controller
     // POST: Transfer/Complete/5
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = Roles.Admin + "," + Roles.WarehouseManager)]
     public async Task<IActionResult> Complete(int id)
     {
         var result = await transferService.CompleteTransferAsync(id);
@@ -90,6 +96,7 @@ public class TransferController : Controller
     // POST: Transfer/Cancel/5
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = Roles.Admin + "," + Roles.WarehouseManager)]
     public async Task<IActionResult> Cancel(int id)
     {
         var result = await transferService.CancelTransferAsync(id);

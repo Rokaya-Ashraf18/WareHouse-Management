@@ -1,7 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using LogicStock.BLL;
+using LogicStock.BLL.Constants;
 using LogicStock.BLL.ModelVM.MovmentDTOs;
 using LogicStock.BLL.Services.Abstraction;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
+[Authorize(Roles = Roles.Admin + "," + Roles.Storekeeper)]
 public class IssuingController : Controller
 {
     private readonly IOutBoundService outBoundService;

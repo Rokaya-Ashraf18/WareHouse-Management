@@ -1,7 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using LogicStock.BLL.Constants;
 using LogicStock.BLL.DTOs.BoundVM;
 using LogicStock.BLL.Services.Abstraction;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
+[Authorize(Roles = Roles.Admin + "," + Roles.Storekeeper)]
 public class ReceivingController : Controller
 {
     private readonly IInBoundSrvice inBoundService;
