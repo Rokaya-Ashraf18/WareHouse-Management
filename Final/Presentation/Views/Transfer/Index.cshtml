@@ -1,0 +1,77 @@
+@model IEnumerable<LogicStock.BLL.ModelDTOs.MovmentDTOs.TransferRowDTO>
+@{
+    ViewData["Title"] = "Transfers";
+}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">OPERATIONS / TRANSFER</p>
+        <h1>Transfers</h1>
+        <p class="muted">Approve a request, then complete it to move the stock between warehouses.</p>
+    </div>
+    @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Storekeeper"))
+    {
+        <a class="btn primary" asp-action="Create">＋ New transfer</a>
+    }
+</div>
+<div class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>FROM</th>
+                    <th>TO</th>
+                    <th>PRODUCT</th>
+                    <th>QTY</th>
+                    <th>STATUS</th>
+                    <th>CREATED</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model)
+                {
+                    <tr>
+                        <td class="code">@t.TransferId</td>
+                        <td>@t.FromWarehouse</td>
+                        <td>@t.ToWarehouse</td>
+                        <td><b>@t.ProductName</b></td>
+                        <td>@t.Quantity</td>
+                        <td><span class="status">@t.Status</span></td>
+                        <td>@t.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td class="actions">
+                            @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                            {
+                                if (t.Status == LogicStock.DAL.Entities.Enums.TransferStatus.Pending)
+                                {
+                                    <form asp-action="Approve" asp-route-id="@t.TransferId" method="post" class="inline-form">
+                                        <button class="btn secondary small">Approve</button>
+                                    </form>
+                                }
+                                if (t.Status == LogicStock.DAL.Entities.Enums.TransferStatus.Approved)
+                                {
+                                    <form asp-action="Complete" asp-route-id="@t.TransferId" method="post" class="inline-form">
+                                        <button class="btn primary small">Complete</button>
+                                    </form>
+                                }
+                                if (t.Status == LogicStock.DAL.Entities.Enums.TransferStatus.Pending || t.Status ==
+                                                        LogicStock.DAL.Entities.Enums.TransferStatus.Approved)
+                                {
+                                    <form asp-action="Cancel" asp-route-id="@t.TransferId" method="post" class="inline-form">
+                                        <button class="btn secondary small">Cancel</button>
+                                    </form>
+                                }
+                            }
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="8" class="empty">No transfers yet.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
