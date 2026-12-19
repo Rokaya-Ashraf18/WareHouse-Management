@@ -1,0 +1,53 @@
+@model IEnumerable<WarehouseDTO>
+@{
+    ViewData["Title"] = "Warehouses";
+}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">DIRECTORY</p>
+        <h1>Warehouses</h1>
+        <p class="muted">Manage locations, managers and operating status.</p>
+    </div>
+    @if (User.IsInRole("Admin"))
+    {
+        <a class="btn primary" asp-action="Create">＋ Add warehouse</a>
+    }
+</div>
+<div class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>CODE</th>
+                    <th>WAREHOUSE</th>
+                    <th>LOCATION</th>
+                    <th>MANAGER</th>
+                    <th>STATUS</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var w in Model)
+                {
+                    <tr>
+                        <td>@w.WarehouseId</td>
+                        <td class="code">@w.Code</td>
+                        <td><b>@w.Name</b></td>
+                        <td>@w.Location</td>
+                        <td>@w.ManagerName</td>
+                        <td><span class="status">@(w.IsActive ? "Active" : "Inactive")</span></td>
+                        <td class="actions">
+                            <a asp-action="Details" asp-route-id="@w.WarehouseId">Details</a>
+                            @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                            {
+                                <a asp-action="Edit"
+                                   asp-route-id="@w.WarehouseId">Edit</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

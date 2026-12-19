@@ -1,0 +1,23 @@
+@model WarehouseDTO
+@{
+    ViewData["Title"] = "Warehouse details";
+}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">WAREHOUSE RECORD</p>
+        <h1>@Model.Name</h1>
+        @* modification *@
+        @* <p class="muted">@Model.Code · @Model.Location</p> *@
+        <p class="muted">ID @Model.WarehouseId · @Model.Code · @Model.Location</p>
+        @*  finish modification *@
+    </div>
+    @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+    {
+        <a class="btn primary" asp-action="Edit" asp-route-id="@Model.WarehouseId">Edit warehouse</a>
+    }
+</div>
+<div class="panel detail-grid">
+    <div><small>LOCATION</small><b>@Model.Location</b></div>
+    <div><small>MANAGER</small><b>@Model.ManagerName</b></div>
+    <div><small>STATUS</small><b>@(Model.IsActive ? "Active" : "Inactive")</b></div>
+</div>
