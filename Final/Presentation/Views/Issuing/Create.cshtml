@@ -1,0 +1,20 @@
+@model LogicStock.BLL.ModelVM.MovmentDTOs.OutBoundDTO
+@{
+    ViewData["Title"] = "Issue stock";
+}
+<div class="page-heading">    <div>
+    <p class="eyebrow">OPERATIONS / OUTBOUND</p>
+    <h1>Issue stock</h1>
+    <p class="muted">Record goods issued from a warehouse.</p>
+</div>
+</div>
+<form asp-action="Create" method="post" class="panel form-panel">
+    <div asp-validation-summary="All" class="validation"></div>
+    <div class="form-grid"><label>Product<select asp-for="ProductId" asp-items="(SelectList)ViewBag.Products">
+        <option value="0">-- choose --</option>
+    </select></label><label>Warehouse<select asp-for="WarehouseId" asp-items="(SelectList)ViewBag.Warehouses">
+    <option value="0">-- choose --</option>
+</select></label><label>Quantity<input asp-for="Quantity" type="number" min="0.01" step="0.01"
+                                       required /></label><label>Reference number (optional)<input asp-for="ReferenceNo" /></label></div>
+<div class="form-actions"><button class="btn primary">Record issue</button></div>
+</form>
