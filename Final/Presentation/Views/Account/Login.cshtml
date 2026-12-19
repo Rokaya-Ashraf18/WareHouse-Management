@@ -1,0 +1,38 @@
+@model Presentation.ViewModels.LoginViewModel
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Sign in";
+}
+
+<div class="auth-shell">
+    <aside class="auth-side">
+        <a class="brand-inline" asp-controller="Home" asp-action="Index"><partial name="_BrandMark" /> LogiStock</a>
+        <div class="auth-side-text">
+            <h1>Warehouse operations</h1>
+            <p class="serif-tagline">Cairo Central and Giza Distribution</p>
+        </div>
+        <div class="auth-art"><partial name="_ShelfIllustration" /></div>
+    </aside>
+
+    <main class="auth-main">
+        <form asp-controller="Account" asp-action="Login" method="post" class="auth-form" novalidate>
+            <h2>Sign in</h2>
+            <p class="muted">Use your warehouse workspace account.</p>
+
+            <input type="hidden" asp-for="ReturnUrl" />
+            <div asp-validation-summary="ModelOnly" class="alert error"></div>
+
+            <label>Work email
+                <input asp-for="Email" type="email" autocomplete="username" placeholder="admin@example.com" required autofocus />
+                <span asp-validation-for="Email" class="field-error"></span>
+            </label>
+
+            <label>Password
+                <input asp-for="Password" type="password" autocomplete="current-password" placeholder="••••••••••" required />
+                <span asp-validation-for="Password" class="field-error"></span>
+            </label>
+
+            <button type="submit" class="btn primary block">Sign in</button>
+        </form>
+    </main>
+</div>
