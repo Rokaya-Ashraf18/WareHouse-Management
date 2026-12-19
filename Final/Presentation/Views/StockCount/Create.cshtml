@@ -1,0 +1,33 @@
+@model LogicStock.BLL.ModelDTOs.StockCountDtos.CreateStockCountDTO
+@{
+    ViewData["Title"] = "Stock count";
+    int rows = ViewBag.ItemRows is int r ? r : 5;
+    var existing = Model?.Items?.ToList() ?? new List<LogicStock.BLL.ModelDTOs.StockCountDTOs.CreateStockCountItemDTO>();
+}
+<div class="page-heading"><div><p class="eyebrow">OPERATIONS / STOCK COUNT</p><h1>Start stock count</h1><p class="muted">Record the physical quantity you counted for each product in a warehouse.</p></div><a class="btn secondary" asp-action="Index">View counts</a></div>
+<form asp-action="Create" method="post" class="panel form-panel">
+<div asp-validation-summary="All" class="validation"></div>
+<div class="form-grid">
+<label>Warehouse<select asp-for="WarehouseId" asp-items="(SelectList)ViewBag.Warehouses"><option value="0">-- choose --</option></select></label>
+<label>Count type<select asp-for="CountType" asp-items="Html.GetEnumSelectList<LogicStock.DAL.Entities.Enums.CountType>()"></select></label>
+</div>
+<p class="muted help-text">Choose the products you counted (leave unused rows as "none"). Each product must already have stock in the warehouse.</p>
+<div class="form-grid">
+@for (int i = 0; i < rows; i++)
+{
+    var selectedId = i < existing.Count ? existing[i].ProductId : 0;
+    var counted = i < existing.Count ? existing[i].CountedQty : 0m;
+    <label>Product @(i + 1)
+        <select name="Items[@i].ProductId">
+            <option value="0">-- none --</option>
+            @foreach (var p in (SelectList)ViewBag.Products)
+            {
+                <option value="@p.Value" selected="@(p.Value == selectedId.ToString())">@p.Text</option>
+            }
+        </select>
+    </label>
+    <label>Counted quantity @(i + 1)<input name="Items[@i].CountedQty" type="number" min="0" step="0.01" value="@counted.ToString(System.Globalization.CultureInfo.InvariantCulture)" /></label>
+}
+</div>
+<div class="form-actions"><button class="btn primary">Create stock count</button></div>
+</form>

@@ -1,0 +1,83 @@
+@* @model IEnumerable<LogicStock.BLL.ModelDTOs.StockCountDTOs.StockCountRowDTO>
+@{ ViewData["Title"] = "Stock counts"; }
+<div class="page-heading"><div><p class="eyebrow">OPERATIONS / STOCK COUNT</p><h1>Stock counts</h1><p class="muted">Create a count, approve it, then complete it to adjust the stock to the counted quantities.</p></div><a class="btn primary" asp-action="Create">＋ New stock count</a></div>
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>ID</th><th>WAREHOUSE</th><th>DATE</th><th>TYPE</th><th>ITEMS</th><th>STATUS</th><th></th></tr></thead><tbody>
+@foreach (var c in Model)
+{
+<tr><td class="code">@c.StockCountId</td><td><b>@c.WarehouseName</b></td><td>@c.CountDate.ToString("yyyy-MM-dd HH:mm")</td><td>@c.CountType</td><td>@c.ItemsCount</td><td><span class="status">@c.Status</span></td>
+<td class="actions">
+@if (c.Status == LogicStock.DAL.Entities.Enums.CountStatus.InProgress)
+{<form asp-action="Approve" asp-route-id="@c.StockCountId" method="post" class="inline-form"><button class="btn secondary small">Approve</button></form><form asp-action="Cancel" asp-route-id="@c.StockCountId" method="post" class="inline-form"><button class="btn secondary small">Cancel</button></form>}
+@if (c.Status == LogicStock.DAL.Entities.Enums.CountStatus.Approved)
+{<form asp-action="Complete" asp-route-id="@c.StockCountId" method="post" class="inline-form"><button class="btn primary small">Complete</button></form>}
+</td></tr>
+}
+@if (!Model.Any()){<tr><td colspan="7" class="empty">No stock counts yet.</td></tr>}
+</tbody></table></div></div> *@
+@model IEnumerable<LogicStock.BLL.ModelDTOs.StockCountDTOs.StockCountRowDTO>
+@{
+    ViewData["Title"] = "Stock counts";
+}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">OPERATIONS / STOCK COUNT</p>
+        <h1>Stock counts</h1>
+        <p class="muted">Create a count, approve it, then complete it to adjust the stock to the counted quantities.</p>
+    </div>@if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Storekeeper")){
+    <a
+    class="btn primary" asp-action="Create">＋ New stock count</a>
+}
+</div>
+<div class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>WAREHOUSE</th>
+                    <th>DATE</th>
+                    <th>TYPE</th>
+                    <th>ITEMS</th>
+                    <th>STATUS</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td class="code">@c.StockCountId</td>
+                        <td><b>@c.WarehouseName</b></td>
+                        <td>@c.CountDate.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>@c.CountType</td>
+                        <td>@c.ItemsCount</td>
+                        <td><span class="status">@c.Status</span></td>
+                        <td class="actions">
+                            @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                            {
+                                if (c.Status == LogicStock.DAL.Entities.Enums.CountStatus.InProgress)
+                                {
+                                    <form asp-action="Approve" asp-route-id="@c.StockCountId" method="post" class="inline-form">
+                                        <button class="btn secondary small">Approve</button></form>
+                                        <form asp-action="Cancel" asp-route-id="@c.StockCountId" method="post" class="inline-form">
+                                            <button class="btn secondary small">Cancel</button></form>
+                                        }
+                                        if (c.Status == LogicStock.DAL.Entities.Enums.CountStatus.Approved)
+                                        {
+
+                                            <form asp-action="Complete" asp-route-id="@c.StockCountId" method="post" class="inline-form">
+                                                <button class="btn primary small">Complete</button></form>
+                                            }
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                            @if (!Model.Any())
+                            {
+                                <tr>
+                                    <td colspan="7" class="empty">No stock counts yet.</td>
+                                </tr>
+                            }
+                        </tbody>        </table>
+                    </div>
+                </div>
