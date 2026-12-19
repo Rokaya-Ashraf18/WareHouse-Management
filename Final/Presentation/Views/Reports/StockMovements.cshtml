@@ -1,0 +1,64 @@
+@* @model List<LogicStock.BLL.ModelDTOs.ReportDTOs.StockMovementReportDTO>
+@{ ViewData["Title"]="Stock movements"; }<div class="page-heading"><div><p class="eyebrow">MANAGEMENT / REPORTS</p><h1>Stock movements</h1><p class="muted">Every receipt, issue, transfer and adjustment.</p></div></div><div class="panel"><form method="get" class="filter-row"><label>Warehouse ID<input name="warehouseId" type="number" min="1" value="@Context.Request.Query["warehouseId"]" /></label><label>Movement type<select name="movementType"><option value="">All</option>@foreach (var t in Enum.GetValues<LogicStock.DAL.Entities.Enums.MovementType>()){<option value="@t" selected="@(Context.Request.Query["movementType"] == t.ToString())">@t</option>}</select></label><label>From date<input name="fromDate" type="date" value="@Context.Request.Query["fromDate"]" /></label><label>To date<input name="toDate" type="date" value="@Context.Request.Query["toDate"]" /></label><button class="btn primary">Apply filters</button></form></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>ID</th><th>PRODUCT</th><th>WAREHOUSE</th><th>TYPE</th><th>QUANTITY</th><th>REFERENCE</th><th>DATE</th><th>BY</th></tr></thead><tbody>@foreach (var r in Model){<tr><td class="code">@r.MovementId</td><td><b>@r.ProductName</b></td><td>@r.WarehouseName</td><td>@r.MovementType</td><td>@r.Quantity</td><td>@r.ReferenceNo</td><td>@r.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td><td>@r.CreatedBy</td></tr>}@if (!Model.Any()){<tr><td colspan="8" class="empty">No data found.</td></tr>}</tbody></table></div></div> *@
+@model List<LogicStock.BLL.ModelDTOs.ReportDTOs.StockMovementReportDTO>
+@{
+    ViewData["Title"] = "Stock movements";
+}
+<partial name="_ReportsNav" />
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">MANAGEMENT / REPORTS</p>
+        <h1>Stock movements</h1>
+        <p class="muted">Every receipt, issue, transfer and adjustment.</p>
+    </div>
+</div>
+<div class="panel">
+    <form method="get" asp-controller="Reports" asp-action="StockMovements" class="filter-row"><label>Warehouse ID<input
+        name="warehouseId" type="number" min="1"
+        value="@Context.Request.Query["warehouseId"]" /></label><label>Movement type<select name="movementType">
+        <option value="">All</option>@foreach (var t in
+        Enum.GetValues<LogicStock.DAL.Entities.Enums.MovementType>()){
+            <option value="@t" selected="@(Context.Request.Query["movementType"] == t.ToString())">@t</option>
+        }
+    </select></label><label>From date<input name="fromDate" type="date"
+                                            value="@Context.Request.Query["fromDate"]" /></label><label>To date<input name="toDate" type="date"
+                                                                              value="@Context.Request.Query["toDate"]" /></label><button class="btn primary">Apply filters</button>
+</form>
+</div>
+<div class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>PRODUCT</th>
+                    <th>WAREHOUSE</th>
+                    <th>TYPE</th>
+                    <th>QUANTITY</th>
+                    <th>REFERENCE</th>
+                    <th>DATE</th>
+                    <th>BY</th>
+                </tr>
+            </thead>
+            <tbody>@foreach (var r in Model){
+                <tr>
+                    <td class="code">@r.MovementId</td>
+                    <td><b>@r.ProductName</b></td>
+                    <td>@r.WarehouseName</td>
+                    <td>@r.MovementType</td>
+                    <td>@r.Quantity</td>
+                    <td>@r.ReferenceNo</td>
+                    <td>@r.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@r.CreatedBy</td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="8" class="empty">No data found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+</div>

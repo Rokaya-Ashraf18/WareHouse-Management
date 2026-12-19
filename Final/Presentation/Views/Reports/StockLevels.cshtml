@@ -1,0 +1,59 @@
+@* @model List<LogicStock.BLL.ModelDTOs.ReportDTOs.StockLevelReportDTO>
+@{ ViewData["Title"]="Current stock levels"; }<div class="page-heading"><div><p class="eyebrow">MANAGEMENT / REPORTS</p><h1>Current stock levels</h1><p class="muted">Quantity of each product in each warehouse.</p></div></div><div class="panel"><form method="get" class="filter-row"><label>Warehouse ID<input name="warehouseId" type="number" min="1" value="@Context.Request.Query["warehouseId"]" /></label><label>Product ID<input name="productId" type="number" min="1" value="@Context.Request.Query["productId"]" /></label><button class="btn primary">Apply filters</button></form></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>SKU</th><th>PRODUCT</th><th>WAREHOUSE</th><th>QUANTITY</th><th>UNIT</th><th>COST</th><th>TOTAL VALUE</th></tr></thead><tbody>@foreach (var r in Model){<tr><td class="code">@r.SKU</td><td><b>@r.ProductName</b></td><td>@r.WarehouseName</td><td>@r.Quantity</td><td>@r.Unit</td><td>@r.CostPrice.ToString("N2")</td><td>@r.TotalValue.ToString("N2")</td></tr>}@if (!Model.Any()){<tr><td colspan="7" class="empty">No data found.</td></tr>}</tbody></table></div></div> *@
+@model List<LogicStock.BLL.ModelDTOs.ReportDTOs.StockLevelReportDTO>
+@{
+    ViewData["Title"] = "Current stock levels";
+}
+@* modification *@
+<partial name="_ReportsNav" />
+@* finish modification *@
+<div class="page-heading">
+    <div>
+
+        <p class="eyebrow">MANAGEMENT / REPORTS</p>
+        <h1>Current stock levels</h1>
+        <p class="muted">Quantity of each product in each warehouse.</p>
+    </div>
+</div>
+<div class="panel">
+    <form method="get" asp-controller="Reports" asp-action="StockLevels" class="filter-row"><label>Warehouse ID<input
+        name="warehouseId" type="number" min="1"
+        value="@Context.Request.Query["warehouseId"]" /></label><label>Product ID<input name="productId"
+                                                                                        type="number" min="1" value="@Context.Request.Query["productId"]" /></label><button
+        class="btn primary">Apply filters</button></form>
+    </div>
+    <div class="panel">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>PRODUCT</th>
+                        <th>WAREHOUSE</th>
+                        <th>QUANTITY</th>
+                        <th>UNIT</th>
+                        <th>COST</th>
+                        <th>TOTAL VALUE</th>
+                    </tr>
+                </thead>
+                <tbody>@foreach (var r in Model){
+                    <tr>
+                        <td class="code">@r.SKU</td>
+                        <td><b>@r.ProductName</b></td>
+                        <td>@r.WarehouseName</td>
+                        <td>@r.Quantity</td>
+                        <td>@r.Unit</td>
+                        <td>@r.CostPrice.ToString("N2")</td>
+                        <td>@r.TotalValue.ToString("N2")</td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="empty">No data found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

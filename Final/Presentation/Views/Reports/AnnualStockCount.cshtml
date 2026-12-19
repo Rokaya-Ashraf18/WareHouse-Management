@@ -1,0 +1,60 @@
+@* @model List<LogicStock.BLL.ModelDTOs.ReportDTOs.AnnualStockCountReportDTO>
+@{ ViewData["Title"]="Annual stock count"; }<div class="page-heading"><div><p class="eyebrow">MANAGEMENT / REPORTS</p><h1>Annual stock count</h1><p class="muted">Counted vs. system quantities for a warehouse and year.</p></div></div><div class="panel"><form method="get" class="filter-row"><label>Warehouse ID<input name="warehouseId" type="number" min="1" value="@Context.Request.Query["warehouseId"]" required /></label><label>Year<input name="year" type="number" min="2000" value="@(Context.Request.Query["year"].ToString() == "" ? DateTime.Now.Year.ToString() : Context.Request.Query["year"].ToString())" required /></label><button class="btn primary">Apply filters</button></form></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>COUNT</th><th>WAREHOUSE</th><th>DATE</th><th>PRODUCT</th><th>SYSTEM</th><th>COUNTED</th><th>DIFFERENCE</th><th>VALUE</th><th>STATUS</th></tr></thead><tbody>@foreach (var r in Model){<tr><td class="code">@r.CountId</td><td>@r.WarehouseName</td><td>@r.CountDate.ToString("yyyy-MM-dd")</td><td><b>@r.ProductName</b></td><td>@r.SystemQty</td><td>@r.CountedQty</td><td>@r.Difference</td><td>@r.Value.ToString("N2")</td><td>@r.Status</td></tr>}@if (!Model.Any()){<tr><td colspan="9" class="empty">No data found.</td></tr>}</tbody></table></div></div> *@
+@model List<LogicStock.BLL.ModelDTOs.ReportDTOs.AnnualStockCountReportDTO>
+@{
+    ViewData["Title"] = "Annual stock count";
+}
+<partial name="_ReportsNav" />
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">MANAGEMENT / REPORTS</p>
+        <h1>Annual stock count</h1>
+        <p class="muted">Counted vs. system quantities for a warehouse and year.</p>
+    </div>
+</div>
+<div class="panel">
+    <form method="get" asp-controller="Reports" asp-action="AnnualStockCount" class="filter-row"><label>Warehouse
+        ID<input name="warehouseId" type="number" min="1" value="@Context.Request.Query["warehouseId"]"
+                 required /></label><label>Year<input name="year" type="number" min="2000"
+                                             value="@(Context.Request.Query["year"].ToString() == "" ? DateTime.Now.Year.ToString() : Context.Request.Query["year"].ToString())"
+                                             required /></label><button class="btn primary">Apply filters</button></form>
+    </div>
+    <div class="panel">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>COUNT</th>
+                        <th>WAREHOUSE</th>
+                        <th>DATE</th>
+                        <th>PRODUCT</th>
+                        <th>SYSTEM</th>
+                        <th>COUNTED</th>
+                        <th>DIFFERENCE</th>
+                        <th>VALUE</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+                <tbody>@foreach (var r in Model){
+                    <tr>
+                        <td class="code">@r.CountId</td>
+                        <td>@r.WarehouseName</td>
+                        <td>@r.CountDate.ToString("yyyy-MM-dd")</td>
+                        <td><b>@r.ProductName</b></td>
+                        <td>@r.SystemQty</td>
+                        <td>@r.CountedQty</td>
+                        <td>@r.Difference</td>
+                        <td>@r.Value.ToString("N2")</td>
+                        <td>@r.Status</td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="9" class="empty">No data found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
