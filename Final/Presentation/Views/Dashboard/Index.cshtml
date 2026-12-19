@@ -1,0 +1,73 @@
+@model dynamic
+@{
+    ViewData["Title"] = "Overview"; ViewData["IsHome"] = true;
+}
+<div id="overview" class="stack-section">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">WORKSPACE</p>
+            <h1>Inventory overview</h1>
+            <p class="muted">Stock and outstanding work across your warehouses.</p>
+        </div><span class="pill">Live workspace</span>
+    </div>
+    <div class="stats-grid">
+        <article class="stat-card"><span>WAREHOUSES</span><strong>@(Model?.ActiveWarehouses ??
+                                                              "—")</strong><small>Active locations</small></article>
+            <article class="stat-card"><span>PRODUCTS</span><strong>@(Model?.ActiveSKUs ?? "—")</strong><small>Product
+                records</small></article>
+                <article class="stat-card"><span>LOW STOCK</span><strong>@(Model?.LowStockItems ?? "—")</strong><small>Needs
+                    attention</small></article>
+                    <article class="stat-card"><span>MOVEMENTS</span><strong>@(Model?.TotalMovements ?? 0
+                                                               )</strong><small>Recent activity</small></article>
+                    </div>
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">QUICK ACCESS</p>
+                            <h2>Warehouse operations</h2>
+                        </div>
+                    </div>
+                    <div class="quick-grid"><a class="quick-card" asp-controller="Product" asp-action="Index"><b>Product
+                        catalog</b><span>Browse and manage SKUs →</span></a><a class="quick-card" asp-controller="Warehouse"
+                                                                               asp-action="Index"><b>Warehouses</b><span>Locations and managers →</span></a><a class="quick-card"
+                                                                                                        asp-controller="Supplier" asp-action="Index"><b>Suppliers</b><span>Supplier records →</span></a><a
+                        class="quick-card" asp-controller="Receiving" asp-action="Create"><b>Receive stock</b><span>Record a
+                        delivery →</span></a><a class="quick-card" asp-controller="Issuing" asp-action="Create"><b>Issue
+                        stock</b><span>Record an issue →</span></a><a class="quick-card" asp-controller="Transfer"
+                                                                      asp-action="Create"><b>Transfer stock</b><span>Move between warehouses →</span></a></div>
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">INVENTORY</p>
+                                <h2>Recent movements</h2>
+                            </div>
+                        </div>
+                        <div class="table-wrap" style="max-height:450px; overflow-y:auto;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>REFERENCE</th>
+                                        <th>PRODUCT</th>
+                                        <th>WAREHOUSE</th>
+                                        <th>QUANTITY</th>
+                                        <th>TYPE</th>
+                                    </tr>
+                                </thead>
+                                <tbody>@if(Model?.RecentMovements != null){foreach(var row in Model.RecentMovements){
+                                    <tr>
+                                        <td>@row.Reference</td>
+                                        <td>@row.ProductName</td>
+                                        <td>@row.WarehouseName</td>
+                                        <td>@row.Change</td>
+                                        <td><span class="pill">@("Movement")</span></td>
+                                    </tr>
+                                }
+                            }else
+                            {
+
+                                <tr>
+                                    <td colspan="5" class="empty">Dashboard data will appear here when returned by the service.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
