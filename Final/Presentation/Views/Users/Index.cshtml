@@ -1,0 +1,10 @@
+@model IEnumerable<UserRowViewModel>
+@{ ViewData["Title"] = "Users and roles"; }
+<div class="page-heading"><div><p class="eyebrow">MANAGEMENT</p><h1>Users and roles</h1><p class="muted">Access and assignments for your warehouse workspace.</p></div><a class="btn primary" asp-controller="Users" asp-action="Create">＋ Add user</a></div>
+<div class="panel"><div class="panel-head"><h2>Workspace users</h2><span class="muted">@Model.Count() accounts</span></div><div class="table-wrap"><table><thead><tr><th>EMAIL</th><th>ROLE</th><th>CHANGE ROLE</th></tr></thead><tbody>
+@foreach (var u in Model)
+{
+<tr><td><b>@u.Email</b></td><td><span class="pill">@u.Role</span></td><td>
+<form asp-controller="Users" asp-action="ChangeRole" method="post" class="inline-form"><input type="hidden" name="id" value="@u.Id" /><select name="role">@foreach (var r in UsersController.AvailableRoles){<option value="@r" selected="@(r == u.Role)">@r</option>}</select><button type="submit" class="btn secondary small">Save</button></form></td></tr>
+}
+</tbody></table></div></div>

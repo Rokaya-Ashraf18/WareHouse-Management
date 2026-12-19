@@ -1,0 +1,4 @@
+@model CreateUserViewModel
+@{ ViewData["Title"] = "Add user"; }
+<div class="page-heading"><div><p class="eyebrow">USERS AND ROLES</p><h1>Add user</h1><p class="muted">Create a workspace account and assign a role.</p></div></div>
+<form asp-controller="Users" asp-action="Create" method="post" class="panel form-panel"><div asp-validation-summary="ModelOnly" class="validation"></div><div class="form-grid"><label>Work email<input asp-for="Email" type="email" required /><span asp-validation-for="Email" class="field-error"></span></label><label>Password<input asp-for="Password" type="password" required /><span asp-validation-for="Password" class="field-error"></span></label><label>Role<select asp-for="Role">@foreach (var r in UsersController.AvailableRoles){<option value="@r">@r</option>}</select></label></div><div class="form-actions"><a class="btn secondary" asp-action="Index">Cancel</a><button class="btn primary">Save user</button></div></form>
