@@ -1,0 +1,116 @@
+@* @model LogicStock.BLL.ModelDTOs.ProductDTOs.LogicStock.BLL.ModelDTOs.ProductDTOs.ProductDetailsDTO
+@{
+    ViewData["Title"] = "Product details";
+}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">PRODUCT RECORD</p>
+        <h1>@Model.Name</h1>
+   
+        <p class="muted">ID #@Model.Id · SKU @Model.SKU</p>
+    
+    </div><a class="btn primary" asp-action="Edit" asp-route-id="@Model.Id">Edit product</a>
+</div>
+<div class="stats-grid">
+    <article class="stat-card"><span>PRODUCT ID</span><strong>@Model.Id</strong></article>
+    <article class="stat-card"><span>QR VALUE</span><strong class="small-strong">@Model.QRCodeValue</strong></article>
+    <article class="stat-card"><span>CATEGORY</span><strong class="small-strong">@Model.Category</strong></article>
+    <article class="stat-card"><span>SUPPLIER</span><strong class="small-strong">@Model.SupplierName</strong></article>
+    <article class="stat-card"><span>MINIMUM STOCK</span><strong>@Model.MinimumStock</strong></article>
+    <article class="stat-card"><span>STATUS</span><strong class="small-strong">@(Model.IsActive ? "Active" :
+                              "Inactive")</strong></article>
+    </div>
+    <div class="panel">
+        <h2>Warehouse balances</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>WAREHOUSE</th>
+                        <th>ON HAND</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+                <tbody>@foreach(var b in Model.WarehouseBalances){
+                    <tr>
+                        <td>@b.WarehouseName</td>
+                        <td>@b.Quantity @Model.Unit</td>
+                        <td>@b.Status</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div> *@
+@model LogicStock.BLL.ModelDTOs.ProductDTOs.LogicStock.BLL.ModelDTOs.ProductDTOs.ProductDetailsDTO
+@{
+    ViewData["Title"] = "Product details";
+    var qrImage = ViewBag.QrImage as string;
+}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">PRODUCT RECORD</p>
+        <h1>@Model.Name</h1>
+        <p class="muted">Product record and warehouse availability.</p>
+    </div>
+    @* <a class="btn primary" asp-action="Edit" asp-route-id="@Model.Id">Edit product</a> *@
+        @if (User.IsInRole("Admin"))
+    {
+        <a class="btn primary" asp-action="Edit" asp-route-id="@Model.Id">Edit product</a>
+    }
+</div>
+
+<div class="product-layout">
+    <div>
+        <div class="panel">
+            <p class="eyebrow">PRODUCT INFORMATION</p>
+            <div class="detail-grid" style="grid-template-columns:repeat(2,1fr);">
+                <div><small>SKU</small><b>@Model.SKU</b></div>
+                <div><small>UNIT</small><b>@Model.Unit</b></div>
+                <div><small>CATEGORY</small><b>@Model.Category</b></div>
+                <div><small>COST / SALE</small><b>EGP @Model.CostPrice.ToString("0.##") /
+                    @Model.SalePrice.ToString("0.##")</b></div>
+                    <div><small>SUPPLIER</small><b>@Model.SupplierName</b></div>
+                    <div><small>MINIMUM STOCK</small><b>@Model.MinimumStock @Model.Unit</b></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Warehouse balances</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>WAREHOUSE</th>
+                                <th>ON HAND</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var b in Model.WarehouseBalances)
+                            {
+                                <tr>
+                                    <td><b>@b.WarehouseName</b></td>
+                                    <td>@b.Quantity @Model.Unit</td>
+                                    <td><span class="status">@b.Status</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel label-card" id="product-label">
+            <div class="label-head">
+                <span class="eyebrow">PRODUCT LABEL</span>
+                <span class="code">@Model.SKU</span>
+            </div>
+            <img src="@qrImage" alt="QR code for @Model.SKU" class="qr-img" />
+            
+            <h2>@Model.Name</h2>
+            <p class="code">@Model.SKU</p>
+            <p class="muted">Scan to identify the product.</p>
+            <button type="button" class="btn secondary no-print" onclick="window.print()">Print label</button>
+        </div>
+    </div>

@@ -1,0 +1,51 @@
+@model IEnumerable<ProductDTO>
+@{
+    ViewData["Title"] = "Products";
+}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">DIRECTORY</p>
+        <h1>Products</h1>
+        <p class="muted">Browse product records, categories and stock thresholds.</p>
+    </div>@if (User.IsInRole("Admin")){
+    <a class="btn primary" asp-action="Create">＋ Add product</a>
+}
+</div>
+<div class="panel">
+    <div class="panel-head">
+        <h2>Product catalog</h2><span class="muted">@Model.Count() records</span>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>SKU</th>
+                    <th>PRODUCT</th>
+                    <th>CATEGORY</th>
+                    <th>UNIT</th>
+                    <th>MINIMUM</th>
+                    <th>STATUS</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>@foreach(var p in Model){
+                <tr>
+                    <td>@p.Id</td>
+                    <td class="code">@p.SKU</td>
+                    <td><b>@p.Name</b></td>
+                    <td>@p.Category</td>
+                    <td>@p.Unit</td>
+                    <td>@p.MinimumStock</td>
+                    <td><span class="status">@(p.IsActive ? "Active" : "Inactive")</span></td>
+                    <td class="actions"><a asp-action="Details" asp-route-id="@p.Id">Details</a>@if
+                        (User.IsInRole("Admin")){
+                            <a asp-action="Edit" asp-route-id="@p.Id">Edit</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+</div>
