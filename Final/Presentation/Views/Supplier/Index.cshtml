@@ -1,0 +1,44 @@
+@model IEnumerable<SupplierDTO>
+@{
+    ViewData["Title"] = "Suppliers"; var suppliers = Model ?? Enumerable.Empty<SupplierDTO>();
+}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">DIRECTORY</p>
+        <h1>Suppliers</h1>
+        <p class="muted">Find supplier records and delivery contacts.</p>
+    </div>@if (User.IsInRole("Admin")){
+    <a class="btn primary" asp-action="Create">＋ Add supplier</a>
+}
+</div>
+<div class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>SUPPLIER</th>
+                    <th>PHONE</th>
+                    <th>EMAIL</th>
+                    <th>STATUS</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>@foreach(var s in suppliers){
+                <tr>
+                    <td class="code">@s.SupplierId</td>
+                    <td><b>@s.Name</b></td>
+                    <td>@s.Phone</td>
+                    <td>@s.Email</td>
+                    <td><span class="status">@(s.IsActive ? "Active" : "Inactive")</span></td>
+                    <td class="actions"><a asp-action="Details" asp-route-id="@s.SupplierId">Details</a>@if
+                        (User.IsInRole("Admin")){
+                            <a asp-action="Edit" asp-route-id="@s.SupplierId">Edit</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+</div>
